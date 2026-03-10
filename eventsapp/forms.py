@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 from .models import Venue, Event, Reservation
 
 class VenueForm(forms.ModelForm):
@@ -56,6 +57,14 @@ class ReservationForm(forms.ModelForm):
             }
         }
         
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['event'].queryset = Event.objects.filter(
+            event_date__gte=timezone.localdate(),
+            available_seats__gt=0,
+        ).order_by('event_date', 'title')
+
     def clean_quantity(self):
         quantity = self.cleaned_data.get('quantity')
         event = self.cleaned_data.get('event')
