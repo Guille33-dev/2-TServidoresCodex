@@ -1,0 +1,23 @@
+{% extends 'eventsapp/base.html' %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h2>{{ event.title }}</h2>
+<p><strong>Category:</strong> {{ event.get_category_display }}</p>
+<p><strong>Date:</strong> {{ event.event_date }}</p>
+<p><strong>Price:</strong> ${{ event.price }}</p>
+<p><strong>Available Seats:</strong> {{ event.available_seats }} / {{ event.total_seats }}</p>
+<p><strong>Venue:</strong> <a href="{% url 'venue_detail' event.venue.pk %}">{{ event.venue.name }}</a></p>
+<p><strong>Description:</strong><br />{{ event.description|linebreaks }}</p>
+
+{% if user.is_authenticated %}
+{% if event.available_seats > 0 %}
+<a href="{% url 'reservation_create' %}?event={{ event.pk }}" class="btn btn-primary">Book Now</a>
+{% else %}
+<button class="btn btn-secondary" disabled>Sold Out</button>
+{% endif %}
+{% else %}
+<p><a href="{% url 'login' %}">Log in</a> to book this event.</p>
+{% endif %}
+
+<a href="{% url 'event_list' %}" class="btn btn-secondary" style="margin-left:10px;">Back to Events</a>
+{% endblock %}

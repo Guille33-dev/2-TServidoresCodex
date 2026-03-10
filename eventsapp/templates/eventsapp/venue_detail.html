@@ -1,0 +1,21 @@
+{% extends 'eventsapp/base.html' %}
+{% block title %}{{ venue.name }}{% endblock %}
+{% block content %}
+<h2>{{ venue.name }}</h2>
+<p><strong>City:</strong> {{ venue.city }}</p>
+<p><strong>Address:</strong> {{ venue.address }}</p>
+<p><strong>Capacity:</strong> {{ venue.capacity }}</p>
+<p><strong>Contact Email:</strong> {{ venue.contact_email }}</p>
+<p><strong>Indoor:</strong> {{ venue.indoor|yesno:"Yes,No" }}</p>
+
+<h3>Events at this venue:</h3>
+<ul>
+    {% for event in venue.events.all %}
+    <li><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a> - {{ event.event_date }}</li>
+    {% empty %}
+    <li>No events scheduled here.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'venue_list' %}" class="btn btn-secondary">Back to Venues</a>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'eventsapp/base.html' %}
+{% block title %}Venues{% endblock %}
+{% block content %}
+<h2>Venues</h2>
+{% if perms.eventsapp.add_venue %}
+<a href="{% url 'venue_create' %}" class="btn btn-primary" style="margin-bottom: 15px;">Add New Venue</a>
+{% endif %}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for venue in venues %}
+        <tr>
+            <td><a href="{% url 'venue_detail' venue.pk %}">{{ venue.name }}</a></td>
+            <td>{{ venue.city }}</td>
+            <td>{{ venue.capacity }}</td>
+            <td>
+                {% if perms.eventsapp.change_venue %}
+                <a href="{% url 'venue_update' venue.pk %}" class="btn btn-secondary">Edit</a>
+                {% endif %}
+                {% if perms.eventsapp.delete_venue %}
+                <a href="{% url 'venue_delete' venue.pk %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No venues available.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="pagination">
+    <span class="step-links">
+        {% if page_obj.has_previous %}
+        <a href="?page=1">&laquo; first</a>
+        <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+    </span>
+</div>
+{% endblock %}

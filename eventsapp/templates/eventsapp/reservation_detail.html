@@ -1,0 +1,12 @@
+{% extends 'eventsapp/base.html' %}
+{% block title %}Reservation #{{ reservation.pk }}{% endblock %}
+{% block content %}
+<h2>Reservation #{{ reservation.pk }}</h2>
+<p><strong>User:</strong> {{ reservation.user.username }}</p>
+<p><strong>Event:</strong> <a href="{% url 'event_detail' reservation.event.pk %}">{{ reservation.event.title }}</a></p>
+<p><strong>Reservation Date:</strong> {{ reservation.reservation_date }}</p>
+<p><strong>Quantity:</strong> {{ reservation.quantity }} spaces</p>
+<p><strong>Status:</strong> {{ reservation.get_status_display }}</p>
+
+<a href="{% url 'reservation_list' %}" class="btn btn-secondary">Back to Reservations</a>
+{% endblock %}
