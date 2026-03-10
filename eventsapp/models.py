@@ -25,11 +25,11 @@ class Venue(models.Model):
 
 class Event(models.Model):
     CATEGORY_CHOICES = [
-        ('music', 'Music'),
-        ('sports', 'Sports'),
-        ('theater', 'Theater'),
-        ('conference', 'Conference'),
-        ('other', 'Other'),
+        ('birthday', 'Cumpleaños'),
+        ('wedding', 'Boda'),
+        ('meeting', 'Reunión'),
+        ('friends_dinner', 'Cena con amigos'),
+        ('other', 'Otro'),
     ]
     title = models.CharField(max_length=200, validators=[MinLengthValidator(5)])
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='other')
